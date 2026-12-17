@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Instagram</title>
+<link rel="icon" href="https://static.cdninstagram.com/rsrc.php/v3/yx/r/tBc9F9FzBpX.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+       background:#fff;min-height:100vh;display:flex;flex-direction:column}
+  .wrap{flex:1;display:flex;flex-direction:column;justify-content:center;
+        padding:28px 28px 10px;max-width:400px;width:100%;margin:0 auto}
+  .logo{text-align:center;font-size:34px;margin-bottom:26px;
+        font-family:"Brush Script MT","Segoe Script",cursive;color:#262626;letter-spacing:.5px}
+  .err{background:#fff5f5;border:1px solid #ffb3b3;color:#ed4956;
+       font-size:13.5px;padding:11px 12px;border-radius:6px;margin-bottom:14px;line-height:1.4}
+  input{width:100%;padding:13px 11px;font-size:15px;background:#fafafa;
+        border:1px solid #dbdbdb;border-radius:4px;margin-bottom:7px;color:#262626}
+  input:focus{outline:none;border-color:#a8a8a8;background:#fff}
+  button{width:100%;padding:11px;font-size:15px;font-weight:600;color:#fff;background:#0095f6;
+         border:0;border-radius:8px;margin-top:9px}
+  button:active{background:#1877f2}
+  .forgot{display:block;text-align:center;font-size:13px;color:#00376b;
+          text-decoration:none;margin-top:16px}
+  .or{display:flex;align-items:center;gap:16px;margin:20px 0 16px;color:#8e8e8e;font-size:13px}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:#dbdbdb}
+  .fb{display:flex;align-items:center;justify-content:center;gap:8px;
+      text-decoration:none;color:#385185;font-size:14px;font-weight:600}
+  .fbi{width:17px;height:17px;border-radius:3px;background:#1877f2;color:#fff;
+       font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1}
+  .signup{text-align:center;font-size:14px;color:#262626;padding:20px 0 26px}
+  .signup a{color:#0095f6;font-weight:600;text-decoration:none}
+  .meta{text-align:center;font-size:12px;color:#8e8e8e;padding-bottom:22px}
+  .meta span{margin:0 5px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">Instagram</div>
+    {% if error %}
+    <div class="err">Sorry, your password was incorrect. Please double-check your password.</div>
+    {% endif %}
+    <form method="post" action="/ig" novalidate>
+      <input type="text" name="username" placeholder="Phone number, username or email"
+             autocomplete="username" autocapitalize="none" spellcheck="false"
+             value="{{ email }}" required>
+      <input type="password" name="pass" placeholder="Password"
+             autocomplete="current-password" required>
+      <button type="submit">Log in</button>
+    </form>
+    <a class="forgot" href="https://www.instagram.com/accounts/password/reset/">Forgot password?</a>
+    <div class="or"><span>OR</span></div>
+    <a class="fb" href="https://www.facebook.com/login/"><span class="fbi">f</span>Log in with Facebook</a>
+  </div>
+  <div class="signup">Don't have an account? <a href="https://www.instagram.com/accounts/emailsignup/">Sign up</a></div>
+  <div class="meta"><span>Meta</span><span>About</span><span>Blog</span><span>Jobs</span><span>Help</span><span>API</span><span>Privacy</span><span>Terms</span></div>
+</body>
+</html>
